@@ -14,7 +14,9 @@ Four skills and one Python CLI:
 - `brandwright-capture`: crawls with a headless browser or your own signed-in session, or imports screenshots. It masks personal data, reads design tokens and builds a captioned dataset.
 - `brandwright-train`: chooses the base model by licence and GPU, writes the ostris ai-toolkit config, and trains the brand LoRA, then each site LoRA on top of it. It watches the samples and picks the checkpoint.
 - `brandwright-mockup`: HTML on `brand.css`, ComfyUI generation with prompt patterns per component, weight sweeps, the reference route, and palette scoring.
-- `skills/brandwright/scripts/bw.py`: the CLI. Python 3.10+ on Windows, macOS or Linux. Capture needs Playwright, datasets need Pillow, pictures need ComfyUI, training needs ai-toolkit.
+- `skills/brandwright/scripts/bw.py`: the CLI. [Python 3.10+](https://github.com/m4bwav/brandwright/wiki/Install-Python) on Windows, macOS or Linux. Capture needs [Playwright](https://github.com/m4bwav/brandwright/wiki/Install-Python#add-the-two-packages), datasets need Pillow, pictures need [ComfyUI](https://github.com/m4bwav/brandwright/wiki/Install-ComfyUI), training needs [ai-toolkit](https://github.com/m4bwav/brandwright/wiki/Install-AI-Toolkit).
+
+New to this? Start with [Getting started](https://github.com/m4bwav/brandwright/wiki/Getting-Started); [Troubleshooting](https://github.com/m4bwav/brandwright/wiki/Troubleshooting) covers the usual setup errors.
 
 ## Quick start on a work machine
 
