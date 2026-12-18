@@ -42,6 +42,11 @@ Testing (how work on this subject is verified, and how skills for it are tuned):
 
 ## Findings
 
+### R-20261218-1 · 2026-12-18 · Refresh: Ideogram 4.6 Dev open weights (non-commercial) now trainable in ai-toolkit; Qwen3.5 captioner and caption grounding
+- Summary: Ideogram released 4.6 Dev weights 2026-12-09 (9.3B; code Apache-2.0, weights under "Ideogram 4.6 Non-Commercial"; commercial use through a paid licence, press disagrees on an under-US$1M carve-out, the licence text is narrower). ai-toolkit merged Ideogram 4.6 support (PR #1134, 2026-12-09), added "Ostris MGIT Preview" (2026-12-15, no licence found yet), a Qwen3.5 captioner (2B/4B/9B) and caption grounding (2026-12-07/08), and fixed Adafactor dropping bf16 updates with stochastic rounding off (2026-12-11). musubi-tuner: no release since v0.3.6. Z-Image and Qwen-Image still Apache-2.0 on HF. Practice and testing: nothing new.
+- Track: subject, tooling. Sources: https://github.com/ostris/ai-toolkit/commits/main, https://fosspost.org/ideogram-releases-open-weights-for-4-6-dev-a-9-3b-image-generation-and-editing-model/, https://ideogram.ai/licensing/, https://huggingface.co/api/models/Tongyi-MAI/Z-Image
+- magnitude 0.3 · applied: C-20261218-1
+
 ### R-20261120-1 · 2026-11-20 · Refresh: ai-toolkit UI auth and path-traversal fix; H3 Image adapter; ZenTrainer
 - Summary: ostris/ai-toolkit main (2026-11-18) adds an auth token on UI write routes, a rolling read key when a password is set, and fixes a path traversal hole in caption/delete routes; anyone exposing the UI should pull. Same week: fixed negative self-correction noise scale, an adamconvrot fix (may matter for FLUX 3 klein convrot8), faster noise pairing, lighter memory flushing, merged LoRAs keep per-weight dtype. 2026-11-10: MiniMax H3 Image training adapter (licence and VRAM unchecked, so not listed in models). Tooling: Nynxz/ZenTrainer v0.4.1 (MIT), a ComfyUI-native LoRA trainer covering Z-Image, FLUX 3, Krea 2 and others; secondary source only, repo not read. musubi-tuner still v0.3.6. Practice/testing: RunComfy and evo-hq skills confirm "a finished job is not proof", matching L-001.
 - Track: subject, tooling (practice and testing confirm only)

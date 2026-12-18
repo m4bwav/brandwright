@@ -43,6 +43,11 @@ Testing (how work on this subject is verified, and how skills for it are tuned):
 
 ## Findings
 
+### R-20261218-1 · 2026-12-18 · Refresh (shared with brandwright-train): Ideogram 4.6 Dev non-commercial; dembrandt 0.48-0.49
+- Summary: Ideogram 4.6 Dev open weights (2026-12-09) are non-commercial, so it joins the do-not-use list for company mockups (see brandwright-train R-20261218-1). dembrandt 0.48.0 (2026-12-15) hardens its MCP server against private-address targets; 0.49.0 (2026-12-17) lets MCP tools reuse a completed run's job_id and pitches off-brand page detection. Z-Image and Qwen-Image licences unchanged. Practice and testing: nothing new.
+- Track: subject, tooling. Sources: https://fosspost.org/ideogram-releases-open-weights-for-4-6-dev-a-9-3b-image-generation-and-editing-model/, https://github.com/dembrandt/dembrandt/releases
+- magnitude 0.3 · applied: C-20261218-1
+
 ### R-20261030-1 · 2026-10-30 · Quiet check
 - Subject: no new open image model with text rendering or licence change found since 2026-10-15 (Ideogram 4 open weights from June stay non-commercial; Qwen-Image and Z-Image remain the text renderers). Tooling: dembrandt had a dependabot merge only (2026-10-22). Practice: nothing new on brand or UI LoRAs. Testing: nothing new.
 - magnitude 0.1 · applied: none

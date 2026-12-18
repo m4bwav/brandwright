@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-` findings in [RESEARCH.md](RESEARCH.md), `L-` lessons in [LEARNINGS.md](LEARNINGS.md), `T-` runs in [TESTS.md](TESTS.md)). Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261218-1 · 2026-12-18 · Ideogram 4.6 Dev on the not-for-company list
+- because: R-20261218-1
+- files: SKILL.md (licence paragraph), references/models.md (model table)
+- Adds Ideogram 4.6 Dev (non-commercial weights, trainable in ai-toolkit since 2026-12-09; LoRAs inherit the licence).
+
 ### C-20261114-1 · 2026-11-14 · style LoRA arms measured
 - because: technique-harvest GPU test of 1qwasra (default vs dims vs weight decay /10 on Klein 4B), verdict note
 - files: references/models.md (one measured line in the "Style LoRAs" block)

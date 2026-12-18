@@ -13,9 +13,9 @@
   "source": null,
   "topic": "Training LoRAs for UI and brand style: ostris ai-toolkit configs and model support, Z-Image / Qwen-Image / FLUX.2 klein training memory and settings, Blackwell requirements, other trainers, private hosted training, licences of base models",
   "tier": "fast",
-  "interval_days": 14.0,
-  "last_checked": "2026-11-20",
-  "next_due": "2026-12-04",
+  "interval_days": 9.33,
+  "last_checked": "2026-12-18",
+  "next_due": "2026-12-29",
   "verify_at_use": false,
   "volatile_claims": [
     {
@@ -73,12 +73,18 @@
       "m": 0.25,
       "interval_after": 14.0,
       "note": "ai-toolkit UI auth/path-traversal fix, H3 Image adapter, ZenTrainer; cost: searches 2 · fetches 3 · tool calls 7"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.3,
+      "interval_after": 9.33,
+      "note": "Ideogram 4.6 Dev trainable but non-commercial; ai-toolkit Adafactor fix, MGIT preview; cost: searches 2 · fetches 0 · tool calls 4"
     }
   ],
   "counts": {
     "learnings": 2,
     "changes": 2,
-    "research": 3,
+    "research": 4,
     "tests": 1
   },
   "consolidate_every": 25,

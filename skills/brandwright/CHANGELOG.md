@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-` findings in [RESEARCH.md](RESEARCH.md), `L-` lessons in [LEARNINGS.md](LEARNINGS.md), `T-` runs in [TESTS.md](TESTS.md)). Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261218-1 · 2026-12-18 · Ideogram 4.6 Dev in the licence line
+- because: R-20261218-1
+- files: SKILL.md (Licences bullet)
+- Names Ideogram 4 / 4.6 Dev as not for company work.
+
 ### C-20261121-1 · 2026-11-21 · colour area shares and edge warnings in `check`
 - because: books round 7 track 66 (Albers, *Interaction of Color*, pp. 20-21, 24-31, 43, 61-64)
 - files: scripts/bw.py (`lint_brand`, `colour_warnings`, `check`), references/kit.md, brandwright-mockup references/code-route.md, tests/test_bw.py

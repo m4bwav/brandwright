@@ -17,6 +17,7 @@ Re-check before quoting: licences and model versions change monthly. Primary sou
 | FLUX 3 klein (2026-10-13) | 5.6B | FLUX Kommunity v1.0 (gated) | under US$5M annual revenue | not scored | 16 GB unverified; ai-toolkit `flux3` since 2026-10-15, no residual |
 | Krea 2 | 12B | Krea 2 Community (content filter required; distributed models named "Krea…" with a Notice) | under US$1M revenue | not scored; headlines right, body text gibberish in a 2026-11-05 test | 16 GB fits but is tight, measured below; train on Raw, run on Turbo |
 | Ideogram 4 | 9.3B | non-commercial | **no** | best claimed | not checked |
+| Ideogram 4.6 Dev (2026-12-09) | 9.3B | code Apache-2.0, weights Ideogram 4.6 Non-Commercial (paid licence via sales) | **no** | ai-toolkit since 2026-12-09 | not checked |
 | HunyuanImage 2.1 / 3.0 | 17B / 80B | Tencent Hunyuan Community | not in the EU, UK or South Korea | | 24 GB+ |
 
 Text scores are vendor-reported (ERNIE-Image card). Practical text accuracy for UI is lower: on Qwen-Image-2512 one to three large words come out right about 70% of the time, whole sentences under 40%.
