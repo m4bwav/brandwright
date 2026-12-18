@@ -50,6 +50,8 @@ KIT/
 
 Copy them from the brand's guidelines when it has some; `BW check KIT` lints them, and kits without them still pass. Sources: Wheeler, *Designing Brand Identity* (5th ed.) pp. 150-159, 204; Bringhurst, *Elements of Typographic Style* 3.3, 6.5; Villagomez, *Culture + Typography* intro, ch. 6.
 
+A signature that exists only as a PNG can be turned into an SVG with logowright's `lw.py vector` (vtracer by default; `--engine unlimited-svg` redraws it in a few editable shapes on a GPU, but may simplify small details, so compare it with the PNG before adding it to `signatures`).
+
 ```json
 "signatures": [{"name": "horizontal", "file": "marks/h.svg"}, {"name": "stacked", "file": "marks/v.svg"}],
 "clear_space": "cap height of the logotype on every side",
