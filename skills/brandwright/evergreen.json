@@ -13,9 +13,9 @@
   "source": null,
   "topic": "Brand-consistent UI mock-ups with image models: routes (code from design tokens, reference conditioning, brand and sub-site LoRAs), how brand and sub-site LoRAs combine, licences of open image models for company use",
   "tier": "fast",
-  "interval_days": 14.0,
-  "last_checked": "2026-11-15",
-  "next_due": "2026-11-28",
+  "interval_days": 9.33,
+  "last_checked": "2026-12-18",
+  "next_due": "2026-12-27",
   "verify_at_use": false,
   "volatile_claims": [
     "Default base model is Z-Image (Apache-2.0); Qwen-Image-2512 for 24 GB; FLUX.2 klein 4B for the reference route (2026-10-15)",
@@ -48,12 +48,18 @@
       "m": 0.1,
       "interval_after": 14.0,
       "note": "quiet: no new open text-rendering model or licence change; DESIGN.md ecosystem growing; cost: searches 3 · fetches 0 · tool calls 5"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.3,
+      "interval_after": 9.33,
+      "note": "Ideogram 4.6 Dev non-commercial added; dembrandt 0.48/0.49; cost: searches 2 · fetches 0 · tool calls 5 (shared pass)"
     }
   ],
   "counts": {
     "learnings": 0,
     "changes": 1,
-    "research": 4,
+    "research": 5,
     "tests": 0
   },
   "consolidate_every": 25,

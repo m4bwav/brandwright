@@ -26,7 +26,7 @@ Read [evergreen.json](evergreen.json); this unit is verify-at-use for model name
 | `klein4b` (FLUX.2 klein base 4B) | Apache-2.0 | 12 GB | speed (under an hour for 1,800 steps on a 4090); weaker text; pairs with the `ref` route |
 | `zimage_turbo` | Apache-2.0 | 16 GB | fast 9-step generation matters more than residual site LoRAs |
 
-Not for company work: Qwen-Image-2.1 (research licence), FLUX.2 dev and klein 9B, FLUX.1 dev (non-commercial), Ideogram 4 (non-commercial); FLUX 3 klein (under US$5M revenue only) and Krea 2 (under US$1M) have revenue limits. Re-check a licence before quoting it: [references/models.md](references/models.md).
+Not for company work: Qwen-Image-2.1 (research licence), FLUX.2 dev and klein 9B, FLUX.1 dev (non-commercial), Ideogram 4 and 4.6 Dev (weights non-commercial; ai-toolkit trains 4.6 since 2026-12-09, and a LoRA inherits the licence); FLUX 3 klein (under US$5M revenue only) and Krea 2 (under US$1M) have revenue limits. Re-check a licence before quoting it: [references/models.md](references/models.md).
 
 ## Step 3: brand first
 

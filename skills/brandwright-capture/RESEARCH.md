@@ -40,6 +40,11 @@ Testing (how work on this subject is verified, and how skills for it are tuned):
 
 ## Findings
 
+### R-20261218-1 · 2026-12-18 · Tooling: dembrandt 0.48 MCP SSRF guard, 0.49 job_id reuse; ai-toolkit Qwen3.5 captioner and caption grounding
+- Summary: dembrandt 0.48.0 (2026-12-15) refuses non-http(s) and private, link-local or metadata targets in its MCP server (use 0.48+ if an agent drives it); 0.49.0 (2026-12-17) lets extraction tools read a completed run by job_id. ai-toolkit added a Qwen3.5 captioner (2B/4B/9B) and caption grounding with polygons (2026-12-07/08), an option beside `BW caption`'s Ollama qwen3-vl. No DTCG spec change found. Testing: nothing new.
+- Track: tooling. Sources: https://github.com/dembrandt/dembrandt/releases, https://github.com/ostris/ai-toolkit/commits/main
+- magnitude 0.2 · applied: none (note)
+
 ### R-20261015-1 · 2026-10-15 · Dataset, masking and caption practice for screenshot LoRAs
 - Track: subject, tooling, practice, testing
 - Sources: [2026-10-15-ui-lora-practice-and-fact-check.md](../../ai-docs/research/2026-10-15-ui-lora-practice-and-fact-check.md) (every source and its date is listed there)

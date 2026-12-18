@@ -14,8 +14,8 @@
   "topic": "Capturing websites for LoRA datasets and design tokens: Playwright capture and masking, crawling with user sessions, design token extraction (DTCG format), dataset size, tiling and captioning practice for style and UI LoRAs, local vision models for captions",
   "tier": "moderate",
   "interval_days": 30.0,
-  "last_checked": "2026-11-15",
-  "next_due": "2026-12-14",
+  "last_checked": "2026-12-18",
+  "next_due": "2027-01-19",
   "verify_at_use": false,
   "volatile_claims": [
     "DTCG Format Module 2025.10 is the first stable design token format (Community Group report, not a W3C standard)",
@@ -41,12 +41,18 @@
       "m": 0.1,
       "interval_after": 30.0,
       "note": "quiet: Playwright 1.63/1.64 leave mask unchanged; DTCG stable still open; cost: searches 1 · fetches 0 · tool calls 2"
+    },
+    {
+      "date": "2026-12-18",
+      "m": 0.2,
+      "interval_after": 30.0,
+      "note": "dembrandt 0.48 MCP guard, ai-toolkit Qwen3.5 captioner noted; cost: shared pass, searches 0 extra · tool calls 2"
     }
   ],
   "counts": {
     "learnings": 1,
     "changes": 2,
-    "research": 2,
+    "research": 3,
     "tests": 1
   },
   "consolidate_every": 25,
