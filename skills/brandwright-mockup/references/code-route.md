@@ -37,6 +37,7 @@ Put the file in the kit (so `brand.css` and the fonts resolve) and keep it self-
 
 - Use the site's own variables first (`var(--brand-colour)` and the like, copied into `:root` in `brand.css`), then `--bw-*`, then the recipe classes. Hard-code a value only when brand.css has nothing, and say so.
 - Read the names before writing: `grep -o -- "--[a-z0-9-]*" brand.css | sort -u`. The `--bw-*` set is `--bw-background`, `--bw-text`, `--bw-primary`, `--bw-font`, `--bw-palette-c01`..., `--bw-size-s1`..., `--bw-space-x1`..., `--bw-shadow-s1`..., and `--bw-radius-r1`... and `--bw-font-mono` only when the site has rounded corners or a monospace font. No fallback values in `var()`: a fallback hides a wrong name (L-003).
+- Several agents or many screens: also keep a short written style note per component in the kit ("primary button: solid brand green, 4 px corners, no shadow, sentence-case label"), next to `brand.css`. In one small study, written notes per component got more brand properties into generated code than raw CSS did (weighted recall 0.75 against 0.48; four people judged the results and did not all prefer them). The CSS stays the source for exact values.
 - Check `.bw-button-primary` in brand.css before using it. If `tokens` reported no primary button, the capture missed it; capture a page with one.
 - Real words: the copy the user gave, or plausible copy for the context. Never real customer data.
 - Icons: simple inline SVG strokes or Unicode arrows; never copy the brand's logo file into a mock-up meant to leave the company.

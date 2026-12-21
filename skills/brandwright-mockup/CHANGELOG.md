@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-` findings in [RESEARCH.md](RESEARCH.md), `L-` lessons in [LEARNINGS.md](LEARNINGS.md), `T-` runs in [TESTS.md](TESTS.md)). Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261221-1 · 2026-12-21 · compare candidates in pairs; written notes per component
+- because: R-20261221-1
+- files: SKILL.md (Step 5), references/code-route.md (Rules), RESEARCH.md (Search plan)
+- Step 5 says how to pick the more on-brand of two pictures without being led by order or file name, and to judge a setup on several unpicked seeds. The code route suggests a short written style note per component for larger jobs.
+
 ### C-20261119-1 · 2026-11-19 · cover-the-logo, best and worst cases, three directions at most
 - because: books round 6 (Wheeler pp. 152, 162-165)
 - files: SKILL.md (Step 5)

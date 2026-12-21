@@ -52,6 +52,7 @@ FLUX.2 klein 4B (Apache-2.0) takes up to 4 reference images (captured pages from
 ## Step 5: check before handing over
 
 - `BW score KIT out/<dir>`: delta-E from the picture's main colours to the brand palette and the off-palette share; lower is closer. Rough (photos score worse); use it to rank seeds and sweep cells, not as a pass mark.
+- Which picture is closer to the brand: put two candidates next to captured pages, file names hidden, and pick one; then swap their places and pick again. A split answer is a tie. Judge a LoRA, weight or model on several unpicked seeds of the same prompt, because weak setups vary a lot between pictures.
 - Read the text in every generated picture. Wrong or invented words are normal for small text: say so, and offer the code route for the final.
 - Never present a generated picture as a real page of the site, and never put real customer data into a prompt.
 - `BW check KIT --html out/*.html`: lints the kit's guideline fields and fails on placeholder text (lorem ipsum, "Heading here", TBD). Mock-ups for review carry real text.
