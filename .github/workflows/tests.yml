@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+      - name: the wait for a busy ComfyUI, against a stand-in server
+        run: python tests/test_comfy_queue.py
       - name: offline tests without Pillow (the dataset tests skip)
         run: python tests/test_bw.py
       - name: install Pillow

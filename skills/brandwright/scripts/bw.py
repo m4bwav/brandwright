@@ -29,7 +29,7 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-VERSION = "0.2.2"
+VERSION = "0.2.3"
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
@@ -747,33 +747,12 @@ def comfyui_caption_graph(name, prompt, max_len=300):
 
 
 def comfyui_caption(host, path, timeout=600):
-    host = host.rstrip("/")
-    boundary = "bw%d" % int(time.time() * 1000)
-    data = Path(path).read_bytes()
-    body = (("--%s\r\nContent-Disposition: form-data; name=\"image\"; filename=\"bw_%s\"\r\n"
-             "Content-Type: image/png\r\n\r\n") % (boundary, Path(path).name)).encode() + data + \
-        ("\r\n--%s\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n--%s--\r\n"
-         % (boundary, boundary)).encode()
-    req = urllib.request.Request(host + "/upload/image", data=body,
-                                 headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        name = json.loads(r.read().decode("utf-8"))["name"]
-    pid = http_json(host + "/prompt", {"prompt": comfyui_caption_graph(name, VLM_PROMPT)}, timeout=60)["prompt_id"]
-    t0 = time.time()
-    while time.time() - t0 < timeout:
-        try:
-            h = http_json(host + "/history/" + pid, timeout=30).get(pid)
-        except OSError:  # a busy server can stall one poll; the job is still queued
-            h = None
-        if h and h.get("status", {}).get("status_str") == "error":
-            raise RuntimeError(json.dumps(h["status"])[:300])
-        if h and h.get("status", {}).get("completed"):
-            out = h["outputs"]["save"]
-            t = out.get("text") or out.get("string") or [""]
-            text = t[0] if isinstance(t, list) else str(t)
-            return re.sub(r"\s+", " ", re.sub(r"<think>.*?</think>", "", text, flags=re.S)).strip()
-        time.sleep(2)
-    raise TimeoutError("ComfyUI caption %s" % pid)
+    import comfy_queue as cq  # noqa: E402
+    name = cq.upload(host, "bw_" + Path(path).name, Path(path).read_bytes())
+    out = cq.run(host, comfyui_caption_graph(name, VLM_PROMPT), timeout, "brandwright")["outputs"]["save"]
+    t = out.get("text") or out.get("string") or [""]
+    text = t[0] if isinstance(t, list) else str(t)
+    return re.sub(r"\s+", " ", re.sub(r"<think>.*?</think>", "", text, flags=re.S)).strip()
 
 
 STYLE_WORDS = re.compile(r"\b(?:colou?rs?|colou?red|blue|red|green|yellow|orange|purple|pink|teal|navy|black|white|grey|gray|"
@@ -811,7 +790,7 @@ def cmd_caption(args):
                     cache[key] = desc
                     cache_path.write_text(json.dumps(cache), encoding="utf-8")
             except Exception as e:
-                print("  %s: VLM failed (%s); template caption kept" % (m["file"], str(e)[:120]))
+                print("  %s: VLM failed (%s); template caption kept" % (m["file"], str(e)[:300]))
                 continue
             flagged = STYLE_WORDS.findall(desc)
             view = VIEW_PHRASE.get(m["viewport"], "UI screenshot") if m["kind"] in ("tile", "component", "screen") else \

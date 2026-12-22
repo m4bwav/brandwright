@@ -4,15 +4,14 @@ training-free route (FLUX.2 klein with reference screenshots). Standard library 
 Model files are ComfyUI's usual names; override any of them per kit in brand.json under "comfy_models".
 """
 import json
-import mimetypes
 import random
 import re
 import sys
 import time
-import urllib.parse
-import urllib.request
 import uuid
 from pathlib import Path
+
+import comfy_queue as cq
 
 # Graph presets: loader files and sampler settings per model family (checked on ComfyUI 2026-10).
 GRAPHS = {
@@ -40,54 +39,26 @@ NEGATIVE = "blurry, jpeg artifacts, garbled text, misspelled words, distorted le
 # ---------------------------------------------------------------- client
 
 class Comfy:
+    """One ComfyUI server. A job without a result ends the command with the reason."""
+
     def __init__(self, base):
         self.base = base.rstrip("/")
 
-    def post(self, path, data):
-        req = urllib.request.Request(self.base + path, data=json.dumps(data).encode(), headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            return json.loads(r.read().decode())
-
-    def get(self, path, timeout=30):
-        with urllib.request.urlopen(self.base + path, timeout=timeout) as r:
-            return json.loads(r.read().decode())
+    def ask(self, what, *a):
+        try:
+            return what(self.base, *a)
+        except cq.QueueError as e:
+            sys.exit(str(e))
 
     def upload(self, path):
         path = Path(path)
-        name = "bw_%s%s" % (uuid.uuid4().hex[:8], path.suffix.lower())
-        boundary = "----bw" + uuid.uuid4().hex
-        ctype = mimetypes.guess_type(path.name)[0] or "image/png"
-        body = (("--%s\r\nContent-Disposition: form-data; name=\"image\"; filename=\"%s\"\r\nContent-Type: %s\r\n\r\n"
-                 % (boundary, name, ctype)).encode() + path.read_bytes() +
-                ("\r\n--%s\r\nContent-Disposition: form-data; name=\"overwrite\"\r\n\r\ntrue\r\n--%s--\r\n" % (boundary, boundary)).encode())
-        req = urllib.request.Request(self.base + "/upload/image", data=body,
-                                     headers={"Content-Type": "multipart/form-data; boundary=" + boundary})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            return json.loads(r.read().decode())["name"]
+        return self.ask(cq.upload, "bw_%s%s" % (uuid.uuid4().hex[:8], path.suffix.lower()), path.read_bytes())
 
     def run(self, graph, timeout):
-        try:
-            pid = self.post("/prompt", {"prompt": graph, "client_id": "brandwright"})["prompt_id"]
-        except urllib.error.HTTPError as e:
-            sys.exit("ComfyUI refused the graph (%s): %s" % (e.code, e.read().decode(errors="replace")[:1500]))
-        t0 = time.time()
-        while time.time() - t0 < timeout:
-            time.sleep(2)
-            h = self.get("/history/" + pid).get(pid)
-            if not h:
-                continue
-            st = h.get("status", {})
-            if st.get("status_str") == "error":
-                msgs = [m for m in st.get("messages", []) if m[0] == "execution_error"]
-                sys.exit("ComfyUI error: %s" % (msgs[0][1].get("exception_message", "")[:600] if msgs else st))
-            if st.get("completed") or h.get("outputs"):
-                return h["outputs"]
-        sys.exit("timed out after %d s waiting for ComfyUI (prompt %s is still queued or running)" % (timeout, pid))
+        return self.ask(cq.run, graph, timeout, "brandwright")["outputs"]
 
     def fetch(self, img, dest):
-        q = urllib.parse.urlencode({"filename": img["filename"], "subfolder": img.get("subfolder", ""), "type": img.get("type", "output")})
-        with urllib.request.urlopen(self.base + "/view?" + q, timeout=120) as r:
-            Path(dest).write_bytes(r.read())
+        Path(dest).write_bytes(self.ask(cq.fetch, img))
         return dest
 
 

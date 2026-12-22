@@ -2,6 +2,15 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.2.3 · 2026-12-22
+
+`gen`, `sweep`, `ref` and `caption --vlm comfyui` cope with a busy ComfyUI.
+
+- One unanswered request no longer ends a run: it is asked again, and no graph is queued twice.
+- `--timeout` counts from the moment the job starts. Time behind other jobs in ComfyUI's queue no longer uses it up.
+- A refused graph names the node and the missing file, and a server that stopped or was restarted is reported within a minute.
+- The round trip is in the new `scripts/comfy_queue.py`, with its own tests; brandwright-mockup has the lesson behind it (`one-queue-file`).
+
 ## 0.2.2 · 2026-12-21
 
 Refreshed references. No change in behaviour.

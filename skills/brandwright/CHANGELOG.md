@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-` findings in [RESEARCH.md](RESEARCH.md), `L-` lessons in [LEARNINGS.md](LEARNINGS.md), `T-` runs in [TESTS.md](TESTS.md)). Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261222-1 · 2026-12-22 · captions through ComfyUI wait for a busy server
+- because: the lesson `one-queue-file` in [brandwright-mockup](../brandwright-mockup/LEARNINGS.md)
+- files: scripts/bw.py (`comfyui_caption`), scripts/bw_comfy.py, scripts/comfy_queue.py (new), ../../tests/test_bw.py, ../../tests/test_comfy_queue.py (new)
+- Upload, queue, wait and download are one shared file in place of two loops in two scripts. When a caption fails, more of the reason is shown.
+
 ### C-20261218-1 · 2026-12-18 · Ideogram 4.6 Dev in the licence line
 - because: R-20261218-1
 - files: SKILL.md (Licences bullet)

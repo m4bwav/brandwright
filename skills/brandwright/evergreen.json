@@ -58,7 +58,7 @@
   ],
   "counts": {
     "learnings": 0,
-    "changes": 1,
+    "changes": 2,
     "research": 5,
     "tests": 0
   },
@@ -74,5 +74,5 @@
     "last_failure": null,
     "research_after_days": null
   },
-  "version": "0.2.2"
+  "version": "0.2.3"
 }

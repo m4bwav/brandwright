@@ -4,6 +4,14 @@ Procedural lessons for [SKILL.md](SKILL.md). Research lives in [RESEARCH.md](RES
 
 ## Active
 
+### L-005 · 2026-12-22 · `one-queue-file`: read a job's status and its place in the queue, not only its outputs
+- Trigger: `gen`, `sweep` and `ref` polled `/history` with a plain request in a loop. One poll that a loading server did not answer ended the run with a traceback, and waiting behind another program's job counted against `--timeout`. The caption command had a second loop with other gaps, and several sibling plugins had their own.
+- Hypothesis: a loop like this looks finished after the first good render, and every copy learns the busy cases separately.
+- Rule: queue, wait, upload and download only through `../brandwright/scripts/comfy_queue.py`. Its copies in the sibling plugins are kept equal, and so is its test file.
+- Evidence: C-20261222-1; `tests/test_comfy_queue.py`; tried on a real server behind another render: 97 seconds in the queue with a 60 second limit, and the picture came back
+- Scope: skill
+- Status: active · helpful 0 · harmful 0 · last_confirmed 2026-12-22
+
 ### L-004 · 2026-10-16 · `fonts-fail-quietly`: a render can fall back to another font without a word
 - Trigger: `render` opens the mock-up from disk in a fresh browser with no login session. `@font-face` URLs that need a login, or that refuse pages opened from disk (no CORS header), fail, and the browser draws the next font in the stack. On a public site the fonts loaded; on a company intranet that is the likely failure.
 - Hypothesis: nothing in the PNG says the font is wrong unless someone compares it with a captured page.

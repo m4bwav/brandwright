@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "skills" / "brandwright" / "scripts"))
 import bw  # noqa: E402
 import bw_comfy  # noqa: E402
+from test_comfy_queue import Server, done, failed  # noqa: E402
 
 try:
     from PIL import Image, ImageDraw
@@ -370,6 +371,50 @@ class TestComfyGraphs(KitCase):
     def test_frange(self):
         self.assertEqual(bw_comfy.frange("0.4:1.0:0.3"), [0.4, 0.7, 1.0])
         self.assertEqual(bw_comfy.frange("0.5,1"), [0.5, 1.0])
+
+
+class TestComfyServer(KitCase):
+    """gen, ref and caption against a stand-in ComfyUI; the waiting itself is tested in test_comfy_queue.py."""
+
+    def serve(self, **settings):
+        s = Server(**settings)
+        self.addCleanup(s.close)
+        return s
+
+    def test_gen_saves_the_pictures_and_their_recipe(self):
+        entry = {**done(), "outputs": {"save_mock": {"images": [{"filename": "a.png"}, {"filename": "b.png"}]}}}
+        s = self.serve(entry=entry, files={"a.png": b"one", "b.png": b"two"})
+        code, text = run("gen", str(self.kit), "a pricing card", "--n", "2", "--seed", "7", "--comfy", s.url)
+        self.assertEqual(code, 0, text)
+        d = next((self.kit / "out").iterdir())
+        self.assertEqual([(d / f).read_bytes() for f in ("mock_01.png", "mock_02.png")], [b"one", b"two"])
+        self.assertEqual(json.loads((d / "mockup.json").read_text(encoding="utf-8"))["seed"], 7)
+        self.assertEqual(s.graphs[0]["ks_mock"]["inputs"]["seed"], 7)
+
+    def test_a_failed_job_ends_with_the_servers_reason(self):
+        s = self.serve(entry=failed(node_type="KSampler", exception_message="Allocation on device"))
+        with self.assertRaisesRegex(SystemExit, "KSampler: Allocation on device"):
+            run("gen", str(self.kit), "a card", "--comfy", s.url)
+
+    def test_ref_sends_the_screenshots_first(self):
+        shot = self.tmp / "Shot.PNG"
+        shot.write_bytes(b"pixels")
+        s = self.serve(entry=done(node="save_ref"))
+        code, text = run("ref", str(self.kit), "a card", "--refs", str(shot), "--comfy", s.url)
+        self.assertEqual(code, 0, text)
+        name = s.graphs[0]["ld0"]["inputs"]["image"]
+        self.assertRegex(name, "^bw_[0-9a-f]{8}.png$")
+        self.assertEqual(s.files[name], b"pixels")
+
+    def test_caption_reads_the_text_and_drops_the_thinking(self):
+        shot = self.tmp / "0001.png"
+        shot.write_bytes(b"pixels")
+        s = self.serve(entry={**done(), "outputs": {"save": {"text": ["<think>hm</think>A pricing \n card."]}}})
+        self.assertEqual(bw.comfyui_caption(s.url + "/", shot), "A pricing card.")
+        self.assertEqual(s.graphs[0]["img"]["inputs"]["image"], "bw_0001.png")
+        s.entry = failed(node_type="CLIPLoader", exception_message="no such file")
+        with self.assertRaisesRegex(RuntimeError, "CLIPLoader: no such file"):
+            bw.comfyui_caption(s.url, shot)
 
 
 @unittest.skipIf(Image is None, "Pillow not installed")
