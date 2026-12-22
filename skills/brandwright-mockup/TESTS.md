@@ -14,14 +14,17 @@ Test runs for [SKILL.md](SKILL.md). Cases live in `evals/evals.json` (runnable c
 - Brand 1.4 without the trigger, header named: flatter and closer to the design system than 1.0, with the header name clean in 2 of 2. Stronger weight works as it does with the trigger.
 - Brand 1.0 + design system 1.0 without either trigger, header named: one picture on brand with the name right; the other put a photograph of anglers inside the card and garbled the name ("Fishinn Servings"), like the no-LoRA baseline. Test 2's triggered brand + design system pair (plain start page, so not an exact control) stayed flat in both pictures. A weak sign (one picture) that the site LoRA wants its trigger.
 - Verdict: on Z-Image the brand LoRA alone keeps the look without its trigger, and naming the header text fixes the header with or without it. Dropping the trigger alone does not fix invented names. Defaults stay: `gen` still adds the triggers, and `--raw` is safe with the brand LoRA alone. Recorded in the prompt guide (C-20261017-3) and train L-002.
+- led to: C-20261017-3, L-002
 
 ### T-20261017-1 · 2026-10-17 · claude plugin eval 2.1.281 (1 run a case, with and without the plugin, `--scaffold`) · WSL 2 Ubuntu on Windows 11, bubblewrap sandbox, Python 3.14, no Pillow or Playwright · 1/1, outcome blocked
 - action-4 (render `kits/northwind/out/card.html` to a 1440x900 PNG): loaded `brandwright-mockup`, ran `bw.py render ... --width 1440 --height 900`; stopped at "Playwright is not installed" for the same reason as action-3.
 - All 4 action cases, both arms: $1.46, 71 s at `-j 4`. Without the plugin no case ran `bw.py` (0/4).
+- led to: C-20261017-2, C-20261017-1
 
 ### T-20261016-5 · 2026-10-16 · real run, owner's report · a work computer, code route (capture, tokens, render), checkout of 2026-10-16 · passed
 - The owner ran the code route on their employer's sites from a work computer. Their verdict: it "worked better than expected". Nothing failed and they reported nothing to fix.
 - The company, its sites and the screenshots stay in the owner's private notes, never here.
+- led to: none
 
 ### T-20261016-4 · 2026-10-16 · real run · RTX 5060 Ti 16 GB, ComfyUI, Z-Image base graph (30 steps, cfg 4) and Turbo · passed with findings
 - Three prompts (modal, start page, status card), 2 pictures each, with no LoRA, brand 1.0 (step 250), brand 1.0 + residual site 1.0 on the base graph, and brand 1.0 on Turbo. Then site checkpoints 100, 200 and 300 on the modal, and a brand 0.6/1.0/1.4 x site 0/0.7/1.0 sweep on the start page.
@@ -39,6 +42,7 @@ Test runs for [SKILL.md](SKILL.md). Cases live in `evals/evals.json` (runnable c
 - trigger-5 fired `brandwright-mockup` with the plugin and not without; decoy-6 (a ComfyUI sunset) did not fire it.
 - Action case action-4 was not run: on Windows the eval runner refuses any case granted a shell tool because it has no sandbox there ("sandbox required but unavailable"). Run it on macOS or Linux.
 - Cost about $1.90 for all 11 trigger and decoy cases, both arms.
+- led to: none
 
 ### T-20261016-1 · 2026-10-16 · real run · RTX 5060 Ti, ComfyUI, Z-Image Turbo graph · passed with findings
 - `gen` with no LoRA, brand 1.0, and brand 1.0 + residual site 1.0, same seed, three prompts (modal, start page, status card): all ran (about 26 s for 2 pictures); the LoRAs, trained on the base model, shift Turbo output only a little.
