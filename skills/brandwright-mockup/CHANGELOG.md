@@ -2,6 +2,11 @@
 
 Every change to [SKILL.md](SKILL.md) and its companions, newest first, each with the reason (`R-` findings in [RESEARCH.md](RESEARCH.md), `L-` lessons in [LEARNINGS.md](LEARNINGS.md), `T-` runs in [TESTS.md](TESTS.md)). Protocol: [MAINTENANCE.md](MAINTENANCE.md).
 
+### C-20261222-1 · 2026-12-22 · `gen`, `sweep` and `ref` wait for a busy server
+- because: L-005
+- files: ../brandwright/scripts/bw_comfy.py, ../brandwright/scripts/comfy_queue.py (new)
+- `--timeout` counts from the start of the job, an unanswered request is asked again, and a job the server lost is said within a minute. No skill text changed.
+
 ### C-20261221-1 · 2026-12-21 · compare candidates in pairs; written notes per component
 - because: R-20261221-1
 - files: SKILL.md (Step 5), references/code-route.md (Rules), RESEARCH.md (Search plan)
