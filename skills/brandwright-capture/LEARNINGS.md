@@ -19,4 +19,3 @@ Procedural lessons for [SKILL.md](SKILL.md). Research lives in [RESEARCH.md](RES
 - Evidence: T-20261015-1, C-20261015-2
 - Scope: skill
 - Status: active · helpful 1 · harmful 0 · last_confirmed 2026-10-15
-

@@ -13,6 +13,7 @@ Test runs for [SKILL.md](SKILL.md). Cases live in `evals/evals.json` (runnable c
 ### T-20261017-2 · 2026-10-17 · claude plugin eval 2.1.281 (1 run a case, with and without the plugin, `--scaffold`) · WSL 2 Ubuntu on Windows 11, bubblewrap sandbox, Python 3.14, no Pillow or Playwright · 1/1
 - action-2 (write, do not start, the brand LoRA config for `./fixture-kit`): loaded `brandwright-train`, ran `doctor` and `bw.py train . --lora brand` without `--run`, then read the written `train/northwind-brand-zimage.json`. Fixture: 8 synthetic 1-pixel pictures with captions, made by the case's `fixture.sh`.
 - All 4 action cases, both arms: $1.46, 71 s at `-j 4`. Without the plugin no case ran `bw.py` (0/4).
+- led to: C-20261017-3, L-002
 
 ### T-20261017-1 · 2026-10-17 · real run · Windows 11, RTX 5060 Ti 16 GB, ai-toolkit (2026-10-09), Z-Image base graph in ComfyUI · passed with findings
 - Test 3: why the trigger is drawn as the wordmark (L-002). Seed 11, 2 pictures a prompt, 1344x768, base graph. Controls: test 2's brand-only start page and status card (headers read "Otlety" and "Porvic How ode").
@@ -33,6 +34,7 @@ Test runs for [SKILL.md](SKILL.md). Cases live in `evals/evals.json` (runnable c
 - trigger-4 fired `brandwright-train` with the plugin and not without; decoy-5 (a face LoRA) did not fire it.
 - Action case action-2 was not run: on Windows the eval runner refuses any case granted a shell tool because it has no sandbox there ("sandbox required but unavailable"). Run it on macOS or Linux.
 - Cost about $1.90 for all 11 trigger and decoy cases, both arms.
+- led to: none
 
 ### T-20261016-1 · 2026-10-16 · real run · Windows 11, RTX 5060 Ti 16 GB, ai-toolkit (2026-10-09), Z-Image base · passed with findings
 - Brand LoRA: 90 pictures (two sites of an openly licensed government brand), 1,200 steps, rank 32, lr 1e-4, buckets 768/1024, qfloat8, low_vram: 2 h 29 min (about 7.4 s a step). Config written by `bw.py train`, run with `--run --wait`; exit 0.
