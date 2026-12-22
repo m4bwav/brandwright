@@ -2,6 +2,14 @@
 
 Plugin versions, newest first. Skill-level changes are in each skill's `CHANGELOG.md`; the session log is `ai-docs/log.md`.
 
+## 0.2.2 · 2026-12-21
+
+Refreshed references. No change in behaviour.
+
+- brandwright-mockup: compare candidates in pairs and keep written style notes per component.
+- Research refresh of brandwright, brandwright-capture and brandwright-train (2026-12-18).
+- `kit.md`: vectorise a PNG signature with logowright `lw.py vector`.
+
 ## 0.2.1 · 2026-12-05
 
 - The size budget counts only what an agent reads. The installed-folder KB row is now "readable markdown in skills/, KB" (.md and .txt under skills/, evals and fixtures excluded; green 175, yellow 300, 121 KB today). Raw installed size, tracked repository size and the largest file under skills/, and the CLI line count are info rows: printed, never yellow, red only past an accident ceiling (installed 5 MB, repository 20 MB, any file under skills/ 1 MB). No skill content changed.
