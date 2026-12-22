@@ -6,6 +6,7 @@ import contextlib
 import faulthandler
 import io
 import json
+import socketserver
 import sys
 import threading
 import time
@@ -103,6 +104,10 @@ class Server(ThreadingHTTPServer):
         self.__dict__.update(settings)
         self.url = "http://127.0.0.1:%d" % self.server_address[1]
         threading.Thread(target=self.serve_forever, kwargs={"poll_interval": 0.02}, daemon=True).start()
+
+    def server_bind(self):  # HTTPServer's own also looks up the host's name, which takes half a minute on some Macs
+        socketserver.TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address[:2]
 
     def close(self):
         self.shutdown()
