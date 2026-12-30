@@ -80,6 +80,8 @@ claude plugin marketplace add ./brandwright
 claude plugin install brandwright@brandwright
 ```
 
+Google Antigravity: `agy plugin install https://github.com/m4bwav/brandwright`.
+
 Other agents that read Agent Skills (`SKILL.md`): link or copy the four folders under `skills/` into the agent's skills folder. The CLI on its own: `python skills/brandwright/scripts/bw.py --help`. The [wiki](https://github.com/m4bwav/brandwright/wiki) has every command, the kit layout, recipes and an FAQ.
 
 ## Works with
